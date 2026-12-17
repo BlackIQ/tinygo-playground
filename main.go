@@ -1,29 +1,26 @@
 package main
 
 import (
-	"fmt"
 	"machine"
 	"time"
 )
 
 func main() {
-	fmt.Println("Welcome to TinyGo!")
+	println("Welcome to the TinyGo!")
 
-	led := machine.LED
+	onboard := machine.LED
 
-	led.Configure(machine.PinConfig{
+	onboard.Configure(machine.PinConfig{
 		Mode: machine.PinOutput,
 	})
 
-	fmt.Println("Everything is setup.")
-
 	for {
-		fmt.Println("Light on...")
-		led.High()
-		time.Sleep(time.Second)
+		println("Turning the LED on...")
+		onboard.High()
+		time.Sleep(time.Second / 2)
 
-		fmt.Println("Light off...")
-		led.Low()
-		time.Sleep(time.Second)
+		println("Turning the LED off...")
+		onboard.Low()
+		time.Sleep(time.Second / 2)
 	}
 }
